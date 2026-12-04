@@ -43,7 +43,7 @@ The system explores how LLMs can assist in converting engineering requirements i
 
 ## Resources
 
-- **Source Code:** [GitHub Repository](ADD_AI_ENGINEERING_GITHUB_LINK)
+- **Source Code:** [GitHub Repository](https://github.com/shakirahmadh2566/AI_NLP_Electronic_Engineering_Requirement_Extractor.git)
 
 ## Project Scope
 

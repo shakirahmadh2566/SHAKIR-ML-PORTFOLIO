@@ -39,7 +39,7 @@ A computer vision-based system developed to automate glove dimension measurement
 
 **Technologies:** Python, YOLOv8-Seg, OpenCV, ArUco, Computer Vision.
 
-[Source Code](https://github.com/shakirahmadh2566/GLOVE_SIZE_YOLO.git) | [Demonstration Video](ADD_GLOVE_VIDEO_LINK)
+[Source Code](https://github.com/shakirahmadh2566/GLOVE_SIZE_YOLO.git)
 
 ---
 
@@ -94,7 +94,7 @@ An AI-powered engineering design automation project focused on supporting engine
 
 **Technologies:** Python, LLMs, Ollama, Streamlit, NetworkX.
 
-[Source Code](ADD_AI_ENGINEERING_GITHUB_LINK)
+[Source Code](https://github.com/shakirahmadh2566/AI_NLP_Electronic_Engineering_Requirement_Extractor.git)
 
 ---
 
