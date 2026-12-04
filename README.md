@@ -39,7 +39,7 @@ A computer vision-based system developed to automate glove dimension measurement
 
 **Technologies:** Python, YOLOv8-Seg, OpenCV, ArUco, Computer Vision.
 
-[Source Code](ADD_GLOVE_GITHUB_LINK) | [Demonstration Video](ADD_GLOVE_VIDEO_LINK)
+[Source Code](https://github.com/shakirahmadh2566/GLOVE_SIZE_YOLO.git) | [Demonstration Video](ADD_GLOVE_VIDEO_LINK)
 
 ---
 
