@@ -200,14 +200,6 @@ Industrial training experience involving:
 
 ---
 
-## Additional Documentation
-
-- Reflective Journal
-- Curriculum Vitae
-
-[View Supporting Documents](documents/README.md)
-
----
 
 ## Contact
 
