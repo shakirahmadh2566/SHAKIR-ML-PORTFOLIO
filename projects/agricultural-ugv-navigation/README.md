@@ -1,22 +1,33 @@
+
 # Agricultural UGV with a Novel Vision-Based Navigation System
 
 ## Project Overview
 
-This project focuses on the development of a low-cost, vision-based autonomous navigation system for an Unmanned Ground Vehicle (UGV) designed for agricultural environments.
+This project presents the development of a low-cost, vision-based autonomous navigation system for an Unmanned Ground Vehicle (UGV) designed for agricultural environments.
 
-The key speciality of this project is its **camera-only navigation approach**. Unlike conventional autonomous navigation systems that may depend on LiDAR, GPS, depth cameras, or multiple environmental sensors, this UGV uses only a standard RGB camera to perceive its surroundings, identify navigable paths, detect obstacles, and generate navigation commands.
+The main objective was to develop an autonomous farm-road navigation approach using **a single standard RGB camera** instead of relying on expensive sensing technologies such as LiDAR, GPS, depth cameras, or multiple environmental sensors.
 
-The system integrates deep learning-based semantic segmentation, computer vision, embedded AI deployment, and vehicle control to achieve autonomous path-following and basic obstacle-aware navigation.
+The system combines deep learning-based semantic segmentation, computer vision, path estimation, obstacle-aware navigation, and embedded AI deployment to enable the vehicle to identify navigable paths and make basic navigation decisions.
 
-The development involved multiple stages of dataset collection, annotation, model training, architecture evaluation, model optimization, embedded deployment, and physical vehicle demonstrations.
+This was a **group final-year engineering project** completed at the Department of Electrical and Electronic Engineering, University of Peradeniya.
 
-The project was developed and demonstrated as a small-scale agricultural UGV prototype, with additional testing and model training for an EngEx demonstration environment.
+My individual work covered the technical development from initial research and methodology development through dataset preparation, AI model development, computer-vision algorithms, model optimization, and embedded AI implementation. Other team members primarily contributed to hardware assembly and vehicle control.
+
+## Project Type
+
+**Group Final-Year Project**
+
+**My Individual Contribution:** Research, computer vision, dataset development, deep learning, AI model training and evaluation, navigation algorithm development, model optimization, and embedded AI implementation.
+
+**Other Team Contributions:** Primarily hardware assembly and vehicle control.
+
+---
 
 ## Vehicle Prototype
 
 ![Agricultural UGV Prototype](vehicle.jpeg)
 
-The prototype integrates a camera-based perception system with embedded computing and motor control. A Raspberry Pi 4 processes the camera input, executes the trained segmentation model, and generates movement commands for the vehicle.
+The prototype integrates a camera-based perception system with embedded computing and motor control. A Raspberry Pi 4 processes camera input, executes the trained segmentation model, and generates movement commands for the vehicle.
 
 ### Main Characteristics
 
@@ -24,9 +35,80 @@ The prototype integrates a camera-based perception system with embedded computin
 - No LiDAR, GPS, or depth camera required for navigation.
 - Deep learning-based path and obstacle segmentation.
 - Embedded AI inference using Raspberry Pi 4.
-- Midpoint-based path estimation and steering.
-- Obstacle-aware steering and stopping mechanisms.
+- Midpoint-based path estimation and steering logic.
+- Obstacle-aware navigation and stopping mechanisms.
 - Low-cost hardware architecture.
+
+---
+
+## My Individual Contributions
+
+My work focused on the research and AI development aspects of the project, covering the complete computer-vision pipeline from data preparation to embedded model deployment.
+
+### 1. Research and Technical Development
+
+- Researched vision-based autonomous navigation approaches for agricultural vehicles.
+- Investigated camera-only navigation methods as an alternative to LiDAR- and GPS-dependent systems.
+- Studied semantic segmentation architectures and their suitability for resource-constrained embedded platforms.
+- Investigated methods for converting segmentation outputs into path-following and obstacle-aware navigation decisions.
+- Developed the technical methodology for the AI-based navigation pipeline.
+
+### 2. Dataset Collection and Preparation
+
+- Collected and prepared agricultural images from Gannoruwa Agricultural Farm.
+- Extracted image frames from recorded farm videos.
+- Investigated and incorporated additional farm-path and off-road image datasets.
+- Prepared datasets to improve model generalization across different path appearances and environmental conditions.
+- Organized training and testing datasets for different development stages.
+
+### 3. Image Annotation and Preprocessing
+
+- Performed manual semantic annotation using LabelMe.
+- Annotated navigable paths, obstacles, and background regions.
+- Generated segmentation masks from image annotations.
+- Standardized annotation formats from different datasets into a unified segmentation-mask representation.
+- Prepared the image and mask preprocessing pipeline.
+- Applied image normalization and data augmentation techniques.
+
+### 4. Deep Learning Model Development
+
+- Developed U-Net-based semantic segmentation models.
+- Investigated and compared U-Net, SegNet, and Fully Convolutional Network (FCN) architectures.
+- Developed the initial binary path-versus-background segmentation approach.
+- Extended the segmentation approach to identify three classes: navigable path, obstacle, and background.
+- Implemented model training using TensorFlow and Keras.
+- Configured model optimization, loss functions, evaluation metrics, and data augmentation.
+- Trained models from scratch using Google Colab GPU resources.
+
+### 5. Separate Environment-Specific Model Development
+
+- Developed the agricultural navigation model using farm-path and off-road datasets.
+- Extended the agricultural segmentation model to include obstacle identification.
+- Developed a separate model using environment-specific data for the EngEx demonstration.
+- Evaluated the navigation approach in different visual environments.
+
+The EngEx model was trained separately rather than using the agricultural model unchanged.
+
+### 6. Computer-Vision-Based Navigation Algorithms
+
+- Developed midpoint-based path estimation using segmentation outputs.
+- Implemented path-centre estimation to determine steering direction.
+- Developed obstacle-aware path selection logic.
+- Incorporated safety margins around detected obstacle regions.
+- Implemented navigable-region evaluation on either side of obstacles.
+- Developed threshold-based stopping decisions when sufficient navigable space was unavailable.
+- Integrated the segmentation output with the navigation decision pipeline.
+
+### 7. Model Optimization and Embedded AI Deployment
+
+- Investigated model quantization approaches, including FP32, FP16, and INT8.
+- Converted trained TensorFlow/Keras models into TensorFlow Lite format.
+- Evaluated model optimization for deployment on resource-constrained hardware.
+- Implemented local AI inference on Raspberry Pi 4.
+- Developed the image-processing and inference workflow for embedded operation.
+- Integrated the AI perception and navigation decision pipeline with the vehicle-control system.
+
+The physical vehicle assembly and primary vehicle-control work were mainly handled by other team members.
 
 ---
 
@@ -35,20 +117,22 @@ The prototype integrates a camera-based perception system with embedded computin
 The system follows an integrated perception–decision–control pipeline.
 
 1. **Image Acquisition:** Capture environmental images using the onboard RGB camera.
-2. **Image Preprocessing:** Resize and normalize the input frames to match the trained model.
-3. **Semantic Segmentation:** Use the U-Net model to identify path, obstacle, and background regions.
+2. **Image Preprocessing:** Resize and normalize input frames to match the trained model.
+3. **Semantic Segmentation:** Use the trained U-Net model to identify path, obstacle, and background regions.
 4. **Path Estimation:** Determine the navigable region and calculate its midpoint.
 5. **Obstacle Assessment:** Identify obstacles and evaluate the available navigable space around them.
-6. **Navigation Decision:** Calculate steering direction or generate a stop command.
+6. **Navigation Decision:** Calculate the steering direction or generate a stop command.
 7. **Motor Control:** Send the corresponding control signals to the vehicle's motor driver.
 
-The entire perception and control process is designed around visual information obtained from a single camera.
+The navigation approach uses visual information obtained from a single camera.
+
+---
 
 ## Technical Methodology
 
 ### 1. Dataset Collection and Preparation
 
-Dataset development was an important part of this project because agricultural environments contain considerable variations in soil texture, lighting, shadows, vegetation, and path geometry.
+Dataset development was an important part of the project because agricultural environments contain considerable variations in soil texture, lighting, shadows, vegetation, and path geometry.
 
 Several image sources were incorporated during different development stages.
 
@@ -73,7 +157,7 @@ An off-road autonomous vehicle dataset was also incorporated because its unstruc
 | Expanded off-road dataset | 2,857 | 1,998 | 859 |
 | Enhanced path + obstacle dataset | 1,000 | 700 | 300 |
 
-The datasets represent different development stages and should not be interpreted as independent datasets that can simply be added together.
+These figures represent different development stages and should not be interpreted as independent datasets that can simply be added together.
 
 ### 2. Image Annotation and Preprocessing
 
@@ -98,7 +182,7 @@ For the enhanced segmentation model, three classes were used:
 
 An additional set of 500 obstacle-containing annotated images was introduced during the enhanced model development stage, resulting in a combined dataset of 1,000 images.
 
-**Dataset references:**
+**Dataset References**
 
 - [Initial Gannoruwa Farm Dataset](https://drive.google.com/drive/folders/13IqJwmF01fA4jTSC0ICwLx8vajd_rWm8?usp=sharing)
 - [Annotated Images with Obstacles – Sample Dataset](https://drive.google.com/drive/folders/1WZTdoiGs09KvAdRF2v747rdnpJzEU0yf?usp=sharing)
@@ -138,16 +222,18 @@ U-Net was selected based on its segmentation performance and its ability to pres
 
 **Training Configuration**
 
-- Framework: TensorFlow / Keras
-- Development platform: Google Colab
-- GPU: Google Colab GPU (T4 specified in the training configuration)
-- Input resolution: 128 × 128 × 3
-- Batch size: 4
-- Optimizer: Adam
-- Loss functions: Categorical Cross-Entropy and Dice Loss
-- Evaluation metrics: Accuracy, Dice Coefficient and IoU
-- Input normalization: Pixel values scaled to [0, 1]
-- Data augmentation: Rotation, flipping, brightness and contrast adjustments
+| Parameter | Configuration |
+|---|---|
+| Framework | TensorFlow / Keras |
+| Development platform | Google Colab |
+| GPU | Google Colab GPU (T4 specified in training configuration) |
+| Input resolution | 128 × 128 × 3 |
+| Batch size | 4 |
+| Optimizer | Adam |
+| Loss functions | Categorical Cross-Entropy and Dice Loss |
+| Evaluation metrics | Accuracy, Dice Coefficient and IoU |
+| Input normalization | Pixel values scaled to [0, 1] |
+| Data augmentation | Rotation, flipping, brightness and contrast adjustments |
 
 The models were trained from scratch to learn the visual characteristics of the target environments.
 
@@ -172,14 +258,6 @@ This training stage used environment-specific images and training data to adapt 
 The EngEx model should be considered a separate environment-specific training effort rather than the same agricultural model being used unchanged.
 
 This approach allowed the navigation concept to be demonstrated in different visual environments while retaining the same general perception–decision–control methodology.
-
-**Training Notebooks**
-
-| Development stage | Resource |
-|---|---|
-| Agricultural path and obstacle segmentation | [Obstacle Segmentation Training – Google Colab](https://colab.research.google.com/drive/1jGx6AiFnz0P-5ZgYLEQpQvL5QoW5DJ7b?usp=sharing) |
-| Off-road dataset training | [Off-Road Model Training – Google Colab](https://colab.research.google.com/drive/1jZHxKLbKtuR8yy05qVQIQ2MHHLT8w3mI?usp=sharing) |
-| EngEx environment-specific training | [EngEx Model Training – Google Colab](https://colab.research.google.com/drive/1TMAhuK_fp4vm1eJTkPRt6q9P_sxD28cU?usp=sharing) |
 
 ### 5. Vision-Based Path Estimation and Steering
 
@@ -293,28 +371,7 @@ The demonstration highlighted the ability of the camera-only navigation approach
 
 The EngEx demonstration provided an additional practical validation of the vision-based navigation concept beyond the agricultural image dataset.
 
-**Demonstration videos:**
-
-- [EngEx Demonstration Video](https://drive.google.com/file/d/1Dj12AKcVzzgN0DKrNo4oJ2Lby8dnAUfX/view?usp=sharing)
-- [EngEx-Style Environment – Obstacle Navigation Demonstration](https://drive.google.com/file/d/1_yoAstvGgTe-P-55MwwkdoaAZLFsMWle/view?usp=drive_link)
-- [Final Year Project Demonstration](https://drive.google.com/file/d/14AS2PfQjkv1vxOMxqBkpI3AwksYzrB8p/view?usp=drive_link)
-
-### 10. Key Engineering Contributions
-
-The main technical contributions of this project include:
-
-1. Development of a low-cost, camera-only navigation approach for an agricultural UGV.
-2. Collection and preparation of agricultural and off-road image datasets.
-3. Manual semantic annotation using LabelMe.
-4. Standardization of different annotation formats into a unified segmentation-mask representation.
-5. Development and evaluation of U-Net, SegNet, and FCN architectures.
-6. Extension of binary path segmentation to multi-class path and obstacle segmentation.
-7. Development of midpoint-based path estimation and steering logic.
-8. Implementation of obstacle-aware navigation and threshold-based stopping mechanisms.
-9. Model optimization through quantization and TensorFlow Lite conversion.
-10. Deployment of the optimized segmentation model on Raspberry Pi 4.
-11. Development of a separate environment-specific model for the EngEx demonstration.
-12. Integration of AI perception, embedded processing, and physical vehicle control.
+---
 
 ## Technologies and Tools
 
@@ -331,43 +388,48 @@ The main technical contributions of this project include:
 | Hardware | RGB Camera, Motor Driver, DC Motors |
 | Model Optimization | Quantization (FP32, FP16, INT8 approaches) |
 
+---
+
 ## Project Resources
 
 ### Training Notebooks
 
-- [Path and Obstacle Segmentation](https://colab.research.google.com/drive/1jGx6AiFnz0P-5ZgYLEQpQvL5QoW5DJ7b?usp=sharing)
-- [Off-Road Dataset Training](https://colab.research.google.com/drive/1jZHxKLbKtuR8yy05qVQIQ2MHHLT8w3mI?usp=sharing)
-- [EngEx Environment Training](https://colab.research.google.com/drive/1TMAhuK_fp4vm1eJTkPRt6q9P_sxD28cU?usp=sharing)
+- [Agricultural Path and Obstacle Segmentation – Google Colab](https://colab.research.google.com/drive/1jGx6AiFnz0P-5ZgYLEQpQvL5QoW5DJ7b?usp=sharing)
+- [Off-Road Dataset Training – Google Colab](https://colab.research.google.com/drive/1jZHxKLbKtuR8yy05qVQIQ2MHHLT8w3mI?usp=sharing)
+- [EngEx Environment-Specific Training – Google Colab](https://colab.research.google.com/drive/1TMAhuK_fp4vm1eJTkPRt6q9P_sxD28cU?usp=sharing)
 
 ### Dataset References
 
 - [Initial Gannoruwa Agricultural Dataset](https://drive.google.com/drive/folders/13IqJwmF01fA4jTSC0ICwLx8vajd_rWm8?usp=sharing)
 - [Annotated Path and Obstacle Images – Selected Samples](https://drive.google.com/drive/folders/1WZTdoiGs09KvAdRF2v747rdnpJzEU0yf?usp=sharing)
 
-### Demonstrations
+### Demonstration Videos
 
-- [Final Year Project Demonstration](https://drive.google.com/file/d/14AS2PfQjkv1vxOMxqBkpI3AwksYzrB8p/view?usp=drive_link)
+- [Final-Year Project Demonstration](https://drive.google.com/file/d/14AS2PfQjkv1vxOMxqBkpI3AwksYzrB8p/view?usp=drive_link)
 - [EngEx Demonstration](https://drive.google.com/file/d/1Dj12AKcVzzgN0DKrNo4oJ2Lby8dnAUfX/view?usp=sharing)
 - [EngEx-Style Environment with Obstacles](https://drive.google.com/file/d/1_yoAstvGgTe-P-55MwwkdoaAZLFsMWle/view?usp=drive_link)
 
 ### Project Documentation
 
-**Final Year Project Report:** [View Report](./FYP%20Report.pdf)
+**Final-Year Project Report:** [View Report](./FYP%20Report.pdf)
 
 The complete project report provides further details about the methodology, model architectures, dataset development, experimental results, hardware implementation, and system evaluation.
+
+---
 
 ## Conclusion
 
 This project demonstrates the development of a low-cost autonomous navigation system for an agricultural UGV using a single standard RGB camera.
 
-By combining semantic segmentation, obstacle-aware perception, midpoint-based steering, and embedded AI deployment, the project demonstrates how deep learning can be integrated with physical vehicle control to achieve autonomous navigation without relying on expensive environmental sensing systems.
+My individual contribution covered the research and development of the AI-based navigation approach, including dataset preparation, semantic segmentation, model development and evaluation, path estimation, obstacle-aware navigation algorithms, model optimization, and embedded AI implementation.
 
-The implementation of TensorFlow Lite quantization and Raspberry Pi deployment further demonstrates the feasibility of executing AI-based perception on resource-constrained embedded hardware.
+The project combines computer vision, deep learning, and embedded processing with the physical UGV platform developed collaboratively by the project team.
+
+The implementation of TensorFlow Lite quantization and Raspberry Pi deployment demonstrates the feasibility of executing AI-based perception on resource-constrained embedded hardware.
 
 The separate EngEx model development and demonstrations also highlight the adaptability of the camera-only navigation approach to different visual environments.
 
-Overall, the project represents an end-to-end engineering implementation combining computer vision, deep learning, embedded systems, hardware integration, and autonomous vehicle control.
-
 **Project:** Agricultural UGV with a Novel Vision-Based Navigation System  
+**Project Type:** Group Final-Year Project  
 **Institution:** Department of Electrical and Electronic Engineering, Faculty of Engineering, University of Peradeniya  
 **Project Report:** August 2025
