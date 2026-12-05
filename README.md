@@ -44,19 +44,85 @@ A computer vision-based system developed to automate glove dimension measurement
 
 ---
 
-### 02. Agricultural UGV with Vision-Based Navigation
-**Deep Learning | Semantic Segmentation | Edge AI**
+### 02. Agricultural UGV with a Novel Vision-Based Navigation System
+**Computer Vision | Semantic Segmentation | Autonomous Navigation | Edge AI**
 
-Development of a low-cost agricultural unmanned ground vehicle navigation system using a single RGB camera for visual path understanding and obstacle avoidance.
+Development of a low-cost agricultural unmanned ground vehicle (UGV) navigation system using a **single standard RGB camera** for visual path understanding and obstacle-aware navigation.
+
+The central idea was to develop a vision-based navigation approach without relying on LiDAR, GPS, depth cameras, or additional environmental navigation sensors. A deep learning-based semantic segmentation model processes camera images to identify navigable paths and obstacles, providing visual information for navigation decisions.
+
+![Agricultural UGV Prototype](vehicle.jpeg)
 
 **Key Features**
+- Single RGB camera-based environmental perception.
 - Semantic segmentation using U-Net.
-- Agricultural path and obstacle identification.
-- TensorFlow Lite model deployment.
-- Raspberry Pi-based inference.
-- Vision-based path estimation and navigation control.
+- Comparison of U-Net, SegNet, and FCN architectures.
+- Agricultural path and obstacle segmentation.
+- Dataset preparation and annotation using LabelMe.
+- Vision-based path estimation using the segmented path region.
+- Obstacle-aware navigation using path availability and safety-region evaluation.
+- Stop decisions when sufficient navigable space is unavailable.
+- TensorFlow Lite conversion and model quantization.
+- On-device inference using Raspberry Pi 4 (8 GB RAM).
 
-**Technologies:** Python, U-Net, TensorFlow, TensorFlow Lite, OpenCV, Raspberry Pi.
+**Dataset Development**
+
+The dataset was developed in multiple stages:
+
+| Dataset stage | Images | Training | Testing |
+|---|---:|---:|---:|
+| Initial Gannoruwa and online farm-path images | 355 | 242 | 113 |
+| Expanded off-road dataset | 2,857 | 1,998 | 859 |
+| Enhanced path and obstacle dataset | 1,000 | 700 | 300 |
+
+The initial Gannoruwa images were collected without obstacles. The model was subsequently extended to recognize obstacles by incorporating additional annotated images. Off-road images were also used to expand the dataset because their visual characteristics were similar to agricultural paths.
+
+The dataset stages represent the development and expansion of the training data, rather than independent datasets to be added together. The complete dataset is not publicly released; selected annotated samples are shared for reference.
+
+**Model Development and Navigation**
+
+- U-Net was selected as the primary semantic segmentation architecture.
+- Model development and training were carried out using TensorFlow/Keras and Google Colab.
+- The segmentation output represents the path, obstacle, and background regions using separate classes.
+- Path midpoint estimation was used to determine the vehicle's steering direction relative to the image centre.
+- Obstacle-aware navigation logic evaluates available navigable regions and avoids directing the vehicle through detected obstacles.
+- A stopping condition is applied when the available path region is insufficient for safe navigation.
+
+**Separate Environment-Specific Model Development**
+
+Agricultural and EngEx demonstrations involved separate environment-specific model training and development. The EngEx environment had its own training process; it was not simply the agricultural model used unchanged in a different environment.
+
+**Edge Deployment**
+
+- TensorFlow/Keras model conversion to TensorFlow Lite.
+- Exploration of FP32, FP16, and INT8 quantization approaches.
+- Raspberry Pi 4 deployment with 8 GB RAM.
+- Local CPU-based inference using the TensorFlow Lite interpreter.
+- Approximately 3 FPS inference performance.
+- Demonstrated vehicle movement at approximately 0.5 m/s.
+
+The prototype was demonstrated in controlled environments, including an EngEx environment. These demonstrations should be understood as prototype testing rather than full-scale agricultural field deployment.
+
+**Technologies:** Python, U-Net, TensorFlow, Keras, TensorFlow Lite, OpenCV, LabelMe, Google Colab, Raspberry Pi 4.
+
+**Training Resources**
+
+- [Agricultural Path and Obstacle Training Notebook](https://colab.research.google.com/drive/1jGx6AiFnz0P-5ZgYLEQpQvL5QoW5DJ7b?usp=sharing)
+- [Off-Road Dataset Training Notebook](https://colab.research.google.com/drive/1jZHxKLbKtuR8yy05qVQIQ2MHHLT8w3mI?usp=sharing)
+- [EngEx Environment-Specific Training Notebook](https://colab.research.google.com/drive/1TMAhuK_fp4vm1eJTkPRt6q9P_sxD28cU?usp=sharing)
+
+**Dataset Samples**
+
+- [Selected Annotated Images with Obstacles](https://drive.google.com/drive/folders/1WZTdoiGs09KvAdRF2v747rdnpJzEU0yf?usp=sharing)
+- [Initial Gannoruwa Dataset Without Obstacles](https://drive.google.com/drive/folders/13IqJwmF01fA4jTSC0ICwLx8vajd_rWm8?usp=sharing)
+
+**Demonstrations**
+
+- [EngEx Navigation Demonstration](https://drive.google.com/file/d/1Dj12AKcVzzgN0DKrNo4oJ2Lby8dnAUfX/view?usp=sharing)
+- [EngEx-Style Environment with Obstacles](https://drive.google.com/file/d/1_yoAstvGgTe-P-55MwwkdoaAZLFsMWle/view?usp=drive_link)
+- [Final-Year Project Demonstration](https://drive.google.com/file/d/14AS2PfQjkv1vxOMxqBkpI3AwksYzrB8p/view?usp=drive_link)
+
+**Project Documentation:** `FYP Report.pdf`
 
 ---
 
