@@ -297,6 +297,7 @@ The EngEx demonstration provided an additional practical validation of the visio
 
 - [EngEx Demonstration Video](https://drive.google.com/file/d/1Dj12AKcVzzgN0DKrNo4oJ2Lby8dnAUfX/view?usp=sharing)
 - [EngEx-Style Environment – Obstacle Navigation Demonstration](https://drive.google.com/file/d/1_yoAstvGgTe-P-55MwwkdoaAZLFsMWle/view?usp=drive_link)
+- [Final Year Project Demonstration](https://drive.google.com/file/d/14AS2PfQjkv1vxOMxqBkpI3AwksYzrB8p/view?usp=drive_link)
 
 ### 10. Key Engineering Contributions
 
@@ -351,7 +352,7 @@ The main technical contributions of this project include:
 
 ### Project Documentation
 
-- **Final Year Project Report:** `FYP Report.pdf`
+**Final Year Project Report:** [View Report](./FYP%20Report.pdf)
 
 The complete project report provides further details about the methodology, model architectures, dataset development, experimental results, hardware implementation, and system evaluation.
 
