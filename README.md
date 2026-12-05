@@ -1,9 +1,10 @@
 # Shakir Ahmadh
+
 ### AI/ML Engineer | Computer Vision | Deep Learning | Engineering Automation
 
-Electrical and Electronics Engineering graduate from the University of Peradeniya, with practical experience in developing AI and machine learning applications, particularly in computer vision, deep learning, image processing, and engineering automation.
+Electrical and Electronics Engineering graduate from the University of Peradeniya, with practical experience in developing AI and machine learning applications, particularly in computer vision, deep learning, image processing, and AI-assisted engineering automation.
 
-My project experience includes developing vision-based measurement systems, semantic segmentation for autonomous navigation, object detection and counting, and LLM-powered engineering design automation.
+My project experience includes developing vision-based measurement systems, semantic segmentation for autonomous navigation, object detection and tracking, automated counting, and LLM-powered engineering design automation.
 
 I am interested in developing practical AI/ML solutions that connect intelligent algorithms with real-world engineering applications.
 
@@ -13,11 +14,11 @@ I am interested in developing practical AI/ML solutions that connect intelligent
 
 **Programming:** Python
 
-**Computer Vision:** OpenCV, Image Processing, Image Annotation, Object Detection, Object Tracking, Image Segmentation
+**Computer Vision:** OpenCV, Image Processing, Image Annotation, Object Detection, Object Tracking, Instance Segmentation, Semantic Segmentation
 
-**Machine Learning & Deep Learning:** Model Training, Model Evaluation, YOLO, U-Net, TensorFlow, PyTorch
+**Machine Learning & Deep Learning:** Model Training, Model Evaluation, YOLOv8, U-Net, D-FINE, PyTorch, TensorFlow
 
-**AI & LLM Applications:** Large Language Models, Prompt Engineering, LLM Integration, AI-based Engineering Automation
+**AI & LLM Applications:** Large Language Models, Prompt Engineering, LLM Integration, AI-assisted Engineering Automation
 
 **Development & Deployment:** Git, GitHub, Google Colab, Streamlit, TensorFlow Lite, Raspberry Pi
 
@@ -31,7 +32,7 @@ I am interested in developing practical AI/ML solutions that connect intelligent
 A computer vision-based system developed to automate glove dimension measurement using deep learning-based segmentation and reference-based image calibration.
 
 **Key Features**
-- Glove and cuff segmentation using YOLOv8.
+- Glove and cuff segmentation using YOLOv8-Seg.
 - Automated extraction of measurement reference points.
 - ArUco marker-based image calibration.
 - Automated dimensional measurement.
@@ -57,25 +58,35 @@ Development of a low-cost agricultural unmanned ground vehicle navigation system
 
 **Technologies:** Python, U-Net, TensorFlow, TensorFlow Lite, OpenCV, Raspberry Pi.
 
-[Google Colab Notebook](ADD_FYP_COLAB_LINK) | [Demonstration Video](ADD_FYP_VIDEO_LINK)
-
 ---
 
-### 03. Coconut Counting System
-**Computer Vision | Object Detection | Automated Counting**
+### 03. Coconut Detection, Tracking and Counting
+**Computer Vision | Object Detection | Multi-Object Tracking**
 
-A computer vision-based project focused on detecting and counting coconuts from images using machine learning and image analysis techniques.
+An AI-based computer vision project investigating coconut detection and tracking using different object detection architectures and a limited number of annotated training images.
+
+The work focused on experimenting with YOLOv8n and D-FINE, particularly D-FINE-S, to investigate object detection using small training datasets. ByteTrack was also integrated with YOLOv8 for tracking individual coconuts across consecutive video frames.
 
 **Key Features**
-- Image dataset preparation.
-- Object annotation and model development.
-- Automated coconut detection.
-- Object counting from visual inputs.
-- Result visualization and evaluation.
+- Coconut image dataset preparation and manual annotation.
+- YOLOv8n object detection experiments.
+- D-FINE-S training using 50 training images and 10 validation images.
+- Small-dataset object detection experimentation.
+- Investigation of different object detection architectures.
+- ByteTrack integration with YOLOv8.
+- Video-based coconut detection and tracking demonstrations.
 
-**Technologies:** Python, Google Colab, Computer Vision, Deep Learning.
+**Dataset:** Full annotated dataset containing 745 training images and 187 validation images.
 
-[Google Colab Notebook](ADD_COCONUT_COLAB_LINK) | [Demonstration Video](ADD_COCONUT_VIDEO_LINK)
+**Technologies:** Python, YOLOv8n, D-FINE-S, PyTorch, ByteTrack, OpenCV, Google Colab.
+
+**Resources:**
+
+- [YOLOv8n Training Notebook](https://colab.research.google.com/drive/1rreJdGoj-0ovBMRKwkzvpjHeKKkTaUnh?usp=sharing)
+- [D-FINE Training Notebook](https://colab.research.google.com/drive/1ds8TiO4wVMFSQus_DiXBqo5d09iS8ZUz?usp=sharing)
+- [Full Annotated Dataset](https://drive.google.com/drive/folders/1ai6qD9dS6cE2aEkyugDK1pEdCuOaKg2L?usp=drive_link)
+- [D-FINE Demonstration](https://drive.google.com/file/d/1S77OcKYPzfDYpBQRyORikI1kCxA5_00w/view?usp=sharing)
+- [YOLOv8n Demonstration](https://drive.google.com/file/d/1cb3g92coOn6itMmUpcULgkfOJGaU-z72/view?usp=drive_link)
 
 ---
 
@@ -100,8 +111,10 @@ An AI-powered engineering design automation project focused on supporting engine
 
 ## Education
 
-**Bachelor of Science of Engineering (Honours)**  
-Electrical and Electronic Engineering  
+**Bachelor of Science of Engineering (Honours)**
+
+Electrical and Electronic Engineering
+
 University of Peradeniya, Sri Lanka
 
 ---
@@ -110,13 +123,20 @@ University of Peradeniya, Sri Lanka
 
 **Industrial Trainee – Orise (Pvt) Ltd**
 
-Industrial training experience involving software development, AI-assisted engineering automation, LLM research and evaluation, Python-based application integration, and engineering workflow development.
+Industrial training experience involving:
+
+- AI-assisted engineering automation.
+- Large Language Model research and experimentation.
+- Python-based application development and integration.
+- Engineering requirements analysis.
+- Electronic component research and technical validation.
+- Streamlit application development.
 
 ---
 
 ## Additional Documentation
 
-- Reflective Journal –
+- Reflective Journal
 - Curriculum Vitae
 
 [View Supporting Documents](documents/README.md)
@@ -125,10 +145,14 @@ Industrial training experience involving software development, AI-assisted engin
 
 ## Contact
 
-**GitHub:** [Your GitHub Profile](ADD_GITHUB_PROFILE_LINK)  
-**LinkedIn:** [Your LinkedIn Profile](ADD_LINKEDIN_LINK)  
-**Email:** Your professional email address
+**LinkedIn:** [linkedin.com/in/shakir-ahmadh](https://linkedin.com/in/shakir-ahmadh)
+
+**Email:** shakirahmadh2566@gmail.com
+
+**Phone:** +94 71 200 8461 / +94 70 200 8461
 
 ---
 
-*This portfolio presents selected academic, industrial, and independent engineering projects, highlighting practical applications of artificial intelligence, machine learning, and computer vision.*
+*This portfolio presents selected academic and industrial project experience, highlighting practical applications of artificial intelligence, machine learning, computer vision, and engineering automation.*
+
+**Note:** Certain project implementation details and development resources are not publicly disclosed due to company confidentiality and project-sharing policies.
