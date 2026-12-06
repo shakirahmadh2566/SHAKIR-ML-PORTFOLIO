@@ -27,6 +27,7 @@ I am interested in developing practical AI/ML solutions that connect intelligent
 ## Featured Projects
 
 ### 01. AI-Based Glove Measurement System
+
 **Computer Vision | Instance & Semantic Segmentation | Image Processing | Automated Measurement**
 
 A computer vision-based system developed to automate glove dimension measurement using deep learning-based segmentation, geometric image processing, and reference-based image calibration.
@@ -53,11 +54,12 @@ The project explored deep learning-based approaches for glove and cuff segmentat
 
 **Technologies:** Python, YOLOv8-Seg, SegFormer, OpenCV, ArUco Markers, Computer Vision, Semantic Segmentation, Instance Segmentation, Image Processing.
 
-**Source Code:** [GitHub – Glove Measurement System](https://github.com/shakirahmadh2566/GLOVE_SIZE_YOLO.git)
+**Source Code Availability:** The source code for this project is not publicly available. The project is presented here to demonstrate my technical contributions and practical experience in computer vision, deep learning-based segmentation, and automated measurement.
 
 ---
 
 ### 02. Agricultural UGV with a Novel Vision-Based Navigation System
+
 **Computer Vision | Semantic Segmentation | Autonomous Navigation | Edge AI**
 
 Development of a low-cost agricultural unmanned ground vehicle (UGV) navigation system using a **single standard RGB camera** for visual path understanding and obstacle-aware navigation.
@@ -141,6 +143,7 @@ The prototype was demonstrated in controlled environments, including an EngEx en
 ---
 
 ### 03. Coconut Detection, Tracking and Counting
+
 **Computer Vision | Object Detection | Deep Learning | Multi-Object Tracking**
 
 An AI-based computer vision project investigating coconut detection and tracking using different object detection architectures and a limited number of annotated training images.
@@ -182,6 +185,7 @@ The work focused on experimenting with YOLOv8n and D-FINE, particularly D-FINE-S
 ---
 
 ### 04. AI Engineering Design Assistant
+
 **Large Language Models | AI Application Development | Engineering Design Automation**
 
 An LLM-powered electronic engineering design automation system developed to explore the integration of artificial intelligence into structured engineering design workflows.
