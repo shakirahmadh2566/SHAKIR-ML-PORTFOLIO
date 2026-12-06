@@ -156,24 +156,55 @@ The work focused on experimenting with YOLOv8n and D-FINE, particularly D-FINE-S
 
 ---
 
-### 04. AI Engineering Designer
-**Large Language Models | Engineering Automation | AI Applications**
+### 04. AI Engineering Design Assistant
+**Large Language Models | AI Application Development | Engineering Design Automation**
 
-An AI-powered engineering design automation project focused on supporting engineering workflows through requirements analysis, component selection, and technical validation.
+An LLM-powered electronic engineering design automation system developed to explore the integration of artificial intelligence into structured engineering design workflows.
+
+The system transforms natural-language engineering problem descriptions into structured requirements, functional system architectures, component recommendations, and engineering design outputs. It integrates locally hosted LLMs with Python-based processing modules, web-based component research, engineering validation workflows, and electronic design automation tools.
 
 **Key Features**
-- Engineering requirements extraction and decomposition.
-- LLM-assisted engineering design workflows.
-- Electronic component selection.
-- Datasheet-based component validation.
-- Python-based workflow integration.
-- Streamlit-based application interface.
 
-**Technologies:** Python, LLMs, Ollama, Streamlit, NetworkX.
+- **AI-Based Requirements Extraction:** Uses LLMs to process natural-language engineering problem descriptions and extract structured technical requirements, including functional, electrical, power, and communication constraints.
+- **System Decomposition:** Breaks down engineering requirements into functional modules and identifies the components needed for each subsystem.
+- **Intelligent Component Selection:** Integrates LLM-assisted recommendations with DuckDuckGo web searches to identify electronic components and retrieve relevant technical information.
+- **Technical Component Validation:** Evaluates selected components against engineering requirements using technical specifications and datasheet information, considering voltage, current, power, and communication compatibility.
+- **System Architecture Synthesis:** Generates power distribution trees, communication bus allocations (I2C, SPI, UART, GPIO), signal hierarchies, and component interconnections.
+- **Graph-Based System Modelling:** Implements NetworkX to construct a master graph representing electronic components and their interconnections, serving as the central data model for downstream design generation.
+- **Automated Block Diagram Generation:** Integrates Graphviz to generate visual representations of the electronic system architecture.
+- **Bill of Materials Generation:** Generates component lists with supplier mapping, cost estimation, and export support in CSV, Excel, JSON, and other formats.
+- **AI-Assisted Engineering Reports:** Uses LLMs to generate design descriptions, component compatibility analysis, technical risk assessments, and engineering recommendations.
+- **Electronic Schematic Generation:** Integrates KiCad to generate electronic schematic files and export design outputs in PDF and PNG formats.
+- **Interactive Application Interface:** Develops a modular Streamlit interface for managing individual stages of the engineering design workflow.
 
-[Source Code](https://github.com/shakirahmadh2566/AI_NLP_Electronic_Engineering_Requirement_Extractor.git)
+**LLM Integration and Experimentation**
 
----
+- Integrated Ollama for locally hosted LLM inference.
+- Explored multiple models, including Phi-3 Mini, DeepSeek Coder 1.3B, Qwen 2.5 0.5B, LFM 2.5 Thinking, and Electrical Engineer V2.
+- Investigated model suitability for engineering requirements extraction, technical processing, component recommendations, and engineering report generation.
+- Developed Python-based integration between LLMs and individual engineering workflow modules.
+
+**System Architecture**
+
+The application follows a multi-layer architecture:
+
+1. Requirements Extraction
+2. System Decomposition
+3. Component Selection
+4. Component Validation
+5. System Synthesis
+6. NetworkX-Based Graph Modelling
+7. Automated Design Outputs:
+   - Block Diagrams
+   - Bill of Materials
+   - Engineering Reports
+   - KiCad Schematics
+
+PCB generation through KiCad and FreeRouting is identified as a future development stage.
+
+**Technologies:** Python, Ollama, Large Language Models (LLMs), Streamlit, NetworkX, Graphviz, KiCad, Pandas, JSON, DuckDuckGo Search Integration.
+
+**Source Code:** [GitHub – AI Engineering Designer](https://github.com/shakirahmadh2566/AI_NLP_Electronic_Engineering_Requirement_Extractor.git)
 
 ## Education
 
