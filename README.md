@@ -36,12 +36,13 @@ The project explored deep learning-based approaches for glove and cuff segmentat
 
 **Key Features**
 
-- **YOLOv8-Seg-Based Segmentation:** Explored instance segmentation for identifying glove regions and supporting automated glove analysis.
-- **SegFormer-Based Semantic Segmentation:** Implemented a semantic segmentation pipeline with separate classes for Glove and Cuff.
-- **ArUco Marker-Based Calibration:** Integrated ArUco marker detection using marker ID 0 and a known physical marker size of 60 mm to establish image-to-real-world scale.
+## Key Features
+
+- **YOLOv8-Seg-Based Segmentation:** Trained a YOLOv8 instance segmentation model to separately identify and segment the upper glove portion and lower cuff region for automated glove analysis.
+- **ArUco Marker-Based Calibration:** Integrated ArUco marker detection to establish image-to-real-world scale for accurate dimensional measurement.
 - **Contour Extraction:** Applied OpenCV contour processing to identify glove boundaries and extract relevant geometric features.
 - **Reference-Based Measurement:** Converted pixel-based measurements into physical dimensions using the calibrated reference scale.
-- **Model-Based Glove/Cuff Separation:** Combined segmentation masks and contour geometry to distinguish the glove body from the cuff region.
+- **Model-Based Glove/Cuff Separation:** Utilized the separately predicted Glove and Cuff segmentation masks to distinguish the upper glove body from the cuff region for subsequent geometric processing.
 - **Automated Dimensional Measurement:** Developed a measurement pipeline using contour geometry, reference calibration, and segmentation-based region identification.
 
 **Technical Implementation**
