@@ -30,32 +30,32 @@ I am interested in developing practical AI/ML solutions that connect intelligent
 
 **Computer Vision | Instance & Semantic Segmentation | Image Processing | Automated Measurement**
 
-A computer vision-based system developed to automate glove dimension measurement using deep learning-based segmentation, geometric image processing, and reference-based image calibration.
+A computer vision-based project focused on researching and developing an automated system for measuring multiple internal dimensions of gloves. The initial phase involved researching suitable computer vision techniques, deep learning-based segmentation approaches, and image processing methods to determine an effective solution for automated glove measurement based on the client's requirements.
 
-The project explored deep learning-based approaches for glove and cuff segmentation, including YOLOv8-Seg and SegFormer. The measurement pipeline combines segmentation outputs with contour extraction, ArUco marker-based calibration, and geometric processing to separate glove and cuff regions and calculate physical dimensions.
+The system was designed to identify glove regions, distinguish the glove body from the cuff, and extract geometric information required to calculate multiple internal measurements. The approach combined deep learning-based segmentation, contour extraction, reference-based image calibration, and geometric processing.
 
 **Key Features**
 
-## Key Features
-
+- **Initial Research and Technical Exploration:** Researched computer vision techniques, deep learning-based segmentation models, and image processing approaches to identify suitable methods for automated measurement of multiple internal glove dimensions.
 - **YOLOv8-Seg-Based Segmentation:** Trained a YOLOv8 instance segmentation model to separately identify and segment the upper glove portion and lower cuff region for automated glove analysis.
-- **ArUco Marker-Based Calibration:** Integrated ArUco marker detection to establish image-to-real-world scale for accurate dimensional measurement.
+- **ArUco Marker-Based Calibration:** Integrated ArUco marker detection to establish image-to-real-world scale for physical dimensional measurement.
 - **Contour Extraction:** Applied OpenCV contour processing to identify glove boundaries and extract relevant geometric features.
 - **Reference-Based Measurement:** Converted pixel-based measurements into physical dimensions using the calibrated reference scale.
-- **Model-Based Glove/Cuff Separation:** Utilized the separately predicted Glove and Cuff segmentation masks to distinguish the upper glove body from the cuff region for subsequent geometric processing.
-- **Automated Dimensional Measurement:** Developed a measurement pipeline using contour geometry, reference calibration, and segmentation-based region identification.
+- **Model-Based Glove/Cuff Separation:** Utilized separately predicted Glove and Cuff segmentation masks from SegFormer to distinguish the upper glove body from the cuff region for subsequent geometric processing.
+- **Automated Dimensional Measurement:** Developed a measurement pipeline combining segmentation outputs, contour geometry, reference calibration, and geometric calculations to support automated measurement of multiple internal glove dimensions.
 
 **Technical Implementation**
 
-- Developed deep learning-based segmentation workflows using YOLOv8-Seg and SegFormer.
+- Conducted initial research into computer vision-based automated measurement techniques.
+- Explored deep learning-based segmentation approaches using YOLOv8-Seg and SegFormer.
 - Implemented separate semantic classes for glove and cuff regions using SegFormer.
 - Integrated OpenCV for image processing, contour extraction, and geometric calculations.
 - Used ArUco marker detection for reference-scale calibration.
 - Applied contour-based geometric processing and model-based glove/cuff separation.
 
-**Technologies:** Python, YOLOv8-Seg, OpenCV, ArUco Markers, Computer Vision, Semantic Segmentation, Instance Segmentation, Image Processing.
+**Technologies:** Python, YOLOv8-Seg, SegFormer, OpenCV, ArUco Markers, Computer Vision, Semantic Segmentation, Instance Segmentation, Image Processing.
 
-**Source Code Availability:** The source code for this project is not publicly available. The project is presented here to demonstrate my technical contributions and practical experience in computer vision, deep learning-based segmentation, and automated measurement.
+**Source Code Availability:** The source code for this project is not publicly available. The project is presented here to demonstrate my technical contributions and practical experience in computer vision research, deep learning-based segmentation, image processing, and automated measurement.
 
 ---
 
