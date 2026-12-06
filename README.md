@@ -14,33 +14,46 @@ I am interested in developing practical AI/ML solutions that connect intelligent
 
 **Programming:** Python
 
-**Computer Vision:** OpenCV, Image Processing, Image Annotation, Object Detection, Object Tracking, Instance Segmentation, Semantic Segmentation
+**Computer Vision:** OpenCV, Image Processing, Image Annotation, Object Detection, Object Tracking, Instance Segmentation, Semantic Segmentation, Contour Detection, ArUco Marker Detection
 
-**Machine Learning & Deep Learning:** Model Training, Model Evaluation, YOLOv8, U-Net, D-FINE, PyTorch, TensorFlow
+**Machine Learning & Deep Learning:** Model Training, Model Evaluation, YOLOv8, YOLOv8-Seg, SegFormer, U-Net, SegNet, FCN, D-FINE, PyTorch, TensorFlow, Keras
 
-**AI & LLM Applications:** Large Language Models, Prompt Engineering, LLM Integration, AI-assisted Engineering Automation
+**AI & LLM Applications:** Large Language Models, Prompt Engineering, LLM Integration, AI-assisted Engineering Automation, Ollama
 
-**Development & Deployment:** Git, GitHub, Google Colab, Streamlit, TensorFlow Lite, Raspberry Pi
+**Development & Deployment:** Git, GitHub, Google Colab, Streamlit, TensorFlow Lite, Raspberry Pi, KiCad
 
 ---
 
 ## Featured Projects
 
-### 01. Glove Measurement System
-**Computer Vision | Instance Segmentation | Automated Measurement**
+### 01. AI-Based Glove Measurement System
+**Computer Vision | Instance & Semantic Segmentation | Image Processing | Automated Measurement**
 
-A computer vision-based system developed to automate glove dimension measurement using deep learning-based segmentation and reference-based image calibration.
+A computer vision-based system developed to automate glove dimension measurement using deep learning-based segmentation, geometric image processing, and reference-based image calibration.
+
+The project explored deep learning-based approaches for glove and cuff segmentation, including YOLOv8-Seg and SegFormer. The measurement pipeline combines segmentation outputs with contour extraction, ArUco marker-based calibration, and geometric processing to separate glove and cuff regions and calculate physical dimensions.
 
 **Key Features**
-- Glove and cuff segmentation using YOLOv8-Seg.
-- Automated extraction of measurement reference points.
-- ArUco marker-based image calibration.
-- Automated dimensional measurement.
-- Experimental evaluation of measurement accuracy.
 
-**Technologies:** Python, YOLOv8-Seg, OpenCV, ArUco, Computer Vision.
+- **YOLOv8-Seg-Based Segmentation:** Explored instance segmentation for identifying glove regions and supporting automated glove analysis.
+- **SegFormer-Based Semantic Segmentation:** Implemented a semantic segmentation pipeline with separate classes for Glove and Cuff.
+- **ArUco Marker-Based Calibration:** Integrated ArUco marker detection using marker ID 0 and a known physical marker size of 60 mm to establish image-to-real-world scale.
+- **Contour Extraction:** Applied OpenCV contour processing to identify glove boundaries and extract relevant geometric features.
+- **Reference-Based Measurement:** Converted pixel-based measurements into physical dimensions using the calibrated reference scale.
+- **Model-Based Glove/Cuff Separation:** Combined segmentation masks and contour geometry to distinguish the glove body from the cuff region.
+- **Automated Dimensional Measurement:** Developed a measurement pipeline using contour geometry, reference calibration, and segmentation-based region identification.
 
-[Source Code](https://github.com/shakirahmadh2566/GLOVE_SIZE_YOLO.git)
+**Technical Implementation**
+
+- Developed deep learning-based segmentation workflows using YOLOv8-Seg and SegFormer.
+- Implemented separate semantic classes for glove and cuff regions using SegFormer.
+- Integrated OpenCV for image processing, contour extraction, and geometric calculations.
+- Used ArUco marker detection for reference-scale calibration.
+- Applied contour-based geometric processing and model-based glove/cuff separation.
+
+**Technologies:** Python, YOLOv8-Seg, SegFormer, OpenCV, ArUco Markers, Computer Vision, Semantic Segmentation, Instance Segmentation, Image Processing.
+
+**Source Code:** [GitHub – Glove Measurement System](https://github.com/shakirahmadh2566/GLOVE_SIZE_YOLO.git)
 
 ---
 
@@ -51,9 +64,10 @@ Development of a low-cost agricultural unmanned ground vehicle (UGV) navigation 
 
 The central idea was to develop a vision-based navigation approach without relying on LiDAR, GPS, depth cameras, or additional environmental navigation sensors. A deep learning-based semantic segmentation model processes camera images to identify navigable paths and obstacles, providing visual information for navigation decisions.
 
-![Agricultural UGV Prototype](vehicle.jpeg)
+![Agricultural UGV Prototype](projects/agricultural-ugv-navigation/vehicle.jpeg)
 
 **Key Features**
+
 - Single RGB camera-based environmental perception.
 - Semantic segmentation using U-Net.
 - Comparison of U-Net, SegNet, and FCN architectures.
@@ -127,13 +141,14 @@ The prototype was demonstrated in controlled environments, including an EngEx en
 ---
 
 ### 03. Coconut Detection, Tracking and Counting
-**Computer Vision | Object Detection | Multi-Object Tracking**
+**Computer Vision | Object Detection | Deep Learning | Multi-Object Tracking**
 
 An AI-based computer vision project investigating coconut detection and tracking using different object detection architectures and a limited number of annotated training images.
 
 The work focused on experimenting with YOLOv8n and D-FINE, particularly D-FINE-S, to investigate object detection using small training datasets. ByteTrack was also integrated with YOLOv8 for tracking individual coconuts across consecutive video frames.
 
 **Key Features**
+
 - Coconut image dataset preparation and manual annotation.
 - YOLOv8n object detection experiments.
 - D-FINE-S training using 50 training images and 10 validation images.
@@ -141,12 +156,22 @@ The work focused on experimenting with YOLOv8n and D-FINE, particularly D-FINE-S
 - Investigation of different object detection architectures.
 - ByteTrack integration with YOLOv8.
 - Video-based coconut detection and tracking demonstrations.
+- Region-based object counting using object detection and tracking outputs.
 
 **Dataset:** Full annotated dataset containing 745 training images and 187 validation images.
 
+**Model Development**
+
+- Experimented with YOLOv8n for coconut detection.
+- Explored D-FINE-S as an alternative object detection architecture.
+- Investigated the use of pretrained D-FINE weights and fine-tuning for coconut detection.
+- Conducted small-dataset experiments to investigate model performance with limited annotated samples.
+- Integrated ByteTrack with YOLOv8 to maintain object identities across video frames.
+- Explored region-based object counting using tracking information.
+
 **Technologies:** Python, YOLOv8n, D-FINE-S, PyTorch, ByteTrack, OpenCV, Google Colab.
 
-**Resources:**
+**Resources**
 
 - [YOLOv8n Training Notebook](https://colab.research.google.com/drive/1rreJdGoj-0ovBMRKwkzvpjHeKKkTaUnh?usp=sharing)
 - [D-FINE Training Notebook](https://colab.research.google.com/drive/1ds8TiO4wVMFSQus_DiXBqo5d09iS8ZUz?usp=sharing)
@@ -206,6 +231,8 @@ PCB generation through KiCad and FreeRouting is identified as a future developme
 
 **Source Code:** [GitHub – AI Engineering Designer](https://github.com/shakirahmadh2566/AI_NLP_Electronic_Engineering_Requirement_Extractor.git)
 
+---
+
 ## Education
 
 **Bachelor of Science of Engineering (Honours)**
@@ -230,7 +257,6 @@ Industrial training experience involving:
 - Streamlit application development.
 
 ---
-
 
 ## Contact
 
