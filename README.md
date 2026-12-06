@@ -28,34 +28,39 @@ I am interested in developing practical AI/ML solutions that connect intelligent
 
 ### 01. AI-Based Glove Measurement System
 
-**Computer Vision | Instance & Semantic Segmentation | Image Processing | Automated Measurement**
+**Computer Vision | Deep Learning | Instance Segmentation | ONNX | Image Processing | Automated Measurement**
 
-A computer vision-based project focused on researching and developing an automated system for measuring multiple internal dimensions of gloves. The initial phase involved researching suitable computer vision techniques, deep learning-based segmentation approaches, and image processing methods to determine an effective solution for automated glove measurement based on the client's requirements.
+A computer vision-based project focused on researching and developing an automated system for measuring multiple internal dimensions of gloves. The initial phase involved researching suitable computer vision techniques, deep learning-based segmentation models, and geometric image processing approaches to identify an effective solution based on the client's requirement for automated glove measurement.
 
-The system was designed to identify glove regions, distinguish the glove body from the cuff, and extract geometric information required to calculate multiple internal measurements. The approach combined deep learning-based segmentation, contour extraction, reference-based image calibration, and geometric processing.
+The system uses a trained YOLOv8 Large instance segmentation model to identify the main glove body and cuff regions. The resulting segmentation masks are processed through contour extraction and geometric calculations to determine five key glove dimensions. ArUco marker-based calibration is used to convert pixel measurements into physical dimensions in millimetres.
+
+The project also explored alternative model inference approaches using both Ultralytics/PyTorch and ONNX Runtime, with the ONNX model exported from the trained PyTorch model.
 
 **Key Features**
 
-- **Initial Research and Technical Exploration:** Researched computer vision techniques, deep learning-based segmentation models, and image processing approaches to identify suitable methods for automated measurement of multiple internal glove dimensions.
-- **YOLOv8-Seg-Based Segmentation:** Trained a YOLOv8 instance segmentation model to separately identify and segment the upper glove portion and lower cuff region for automated glove analysis.
-- **ArUco Marker-Based Calibration:** Integrated ArUco marker detection to establish image-to-real-world scale for physical dimensional measurement.
-- **Contour Extraction:** Applied OpenCV contour processing to identify glove boundaries and extract relevant geometric features.
-- **Reference-Based Measurement:** Converted pixel-based measurements into physical dimensions using the calibrated reference scale.
-- **Model-Based Glove/Cuff Separation:** Utilized separately predicted Glove and Cuff segmentation masks from SegFormer to distinguish the upper glove body from the cuff region for subsequent geometric processing.
-- **Automated Dimensional Measurement:** Developed a measurement pipeline combining segmentation outputs, contour geometry, reference calibration, and geometric calculations to support automated measurement of multiple internal glove dimensions.
+- **Initial Research and Technical Exploration:** Researched computer vision techniques, deep learning-based segmentation models, and geometric image processing methods to identify suitable approaches for automated measurement of multiple internal glove dimensions.
+- **YOLOv8 Instance Segmentation:** Prepared a custom dataset of 344 annotated glove images and trained a YOLOv8 Large segmentation model to identify the main glove body and cuff regions.
+- **ArUco-Based Calibration:** Integrated ArUco marker detection to establish image-to-real-world scale and convert pixel-based measurements into millimetres.
+- **Contour Extraction and Geometric Processing:** Applied OpenCV contour processing and geometric calculations to extract glove boundaries and determine the required dimensions.
+- **Automated Glove/Cuff Separation:** Used segmentation masks to distinguish the upper glove body from the lower cuff region for subsequent measurement calculations.
+- **Five-Dimensional Measurement:** Developed an automated measurement pipeline to calculate five key glove dimensions, including cuff width, cuff height, upper glove height, full glove height, and glove width.
+- **PyTorch and ONNX Inference:** Explored two inference approaches using the trained model in Ultralytics/PyTorch and ONNX Runtime, including exporting the trained model to ONNX format.
+- **Measurement Evaluation:** Evaluated the measurement system using 30 test images and 120 measurement comparisons against manually obtained reference measurements. All comparisons were within 2 mm deviation, with 82.50% within 1 mm.
 
 **Technical Implementation**
 
-- Conducted initial research into computer vision-based automated measurement techniques.
-- Explored deep learning-based segmentation approaches using YOLOv8-Seg and SegFormer.
-- Implemented separate semantic classes for glove and cuff regions using SegFormer.
-- Integrated OpenCV for image processing, contour extraction, and geometric calculations.
-- Used ArUco marker detection for reference-scale calibration.
-- Applied contour-based geometric processing and model-based glove/cuff separation.
+- Conducted initial research into deep learning-based segmentation and automated dimensional measurement techniques.
+- Prepared and annotated a custom dataset of 344 glove images using LabelMe, with separate Glove and Cuff segmentation classes.
+- Trained a YOLOv8 Large instance segmentation model using Google Colab.
+- Implemented segmentation-based region identification and contour extraction using OpenCV.
+- Developed geometric measurement procedures for calculating five glove dimensions.
+- Integrated ArUco marker detection for pixel-to-millimetre calibration.
+- Exported the trained PyTorch model to ONNX format and explored ONNX Runtime for alternative model inference.
+- Conducted quantitative measurement evaluation using manually measured reference dimensions.
 
-**Technologies:** Python, YOLOv8-Seg, SegFormer, OpenCV, ArUco Markers, Computer Vision, Semantic Segmentation, Instance Segmentation, Image Processing.
+**Technologies:** Python, YOLOv8 Large Segmentation, Ultralytics, PyTorch, ONNX, ONNX Runtime, OpenCV, ArUco Markers, NumPy, SciPy, LabelMe, Google Colab, Computer Vision, Instance Segmentation, Image Processing.
 
-**Source Code Availability:** The source code for this project is not publicly available. The project is presented here to demonstrate my technical contributions and practical experience in computer vision research, deep learning-based segmentation, image processing, and automated measurement.
+**Source Code Availability:** The source code for this project is not publicly available. The project is presented here to demonstrate my technical contributions and practical experience in computer vision research, deep learning model development, instance segmentation, ONNX model deployment experimentation, geometric image processing, and automated industrial measurement.
 
 ---
 
