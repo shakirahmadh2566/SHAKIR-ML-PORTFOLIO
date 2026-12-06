@@ -52,7 +52,7 @@ The project explored deep learning-based approaches for glove and cuff segmentat
 - Used ArUco marker detection for reference-scale calibration.
 - Applied contour-based geometric processing and model-based glove/cuff separation.
 
-**Technologies:** Python, YOLOv8-Seg, SegFormer, OpenCV, ArUco Markers, Computer Vision, Semantic Segmentation, Instance Segmentation, Image Processing.
+**Technologies:** Python, YOLOv8-Seg, OpenCV, ArUco Markers, Computer Vision, Semantic Segmentation, Instance Segmentation, Image Processing.
 
 **Source Code Availability:** The source code for this project is not publicly available. The project is presented here to demonstrate my technical contributions and practical experience in computer vision, deep learning-based segmentation, and automated measurement.
 
